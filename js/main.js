@@ -16,21 +16,21 @@ document.addEventListener('DOMContentLoaded', () => {
    1. Mobile Navigation Toggle
    ------------------------------------------------------------------------- */
 function initMobileNav() {
-  const toggleBtn = document.querySelector('.menu-toggle');
-  const navMenu = document.querySelector('.nav-menu');
+  const toggleBtn = document.querySelector('.navbar__toggle');
+  const navMenu = document.querySelector('.navbar__menu');
 
   if (!toggleBtn || !navMenu) return;
 
   toggleBtn.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('open');
+    const isOpen = navMenu.classList.toggle('navbar__menu--open');
     toggleBtn.setAttribute('aria-expanded', isOpen);
   });
 
   // Close when clicking a nav link
-  document.querySelectorAll('.nav-link').forEach(link => {
+  document.querySelectorAll('.navbar__link').forEach(link => {
     link.addEventListener('click', () => {
-      if (navMenu.classList.contains('open')) {
-        navMenu.classList.remove('open');
+      if (navMenu.classList.contains('navbar__menu--open')) {
+        navMenu.classList.remove('navbar__menu--open');
         toggleBtn.setAttribute('aria-expanded', 'false');
       }
     });
@@ -38,8 +38,8 @@ function initMobileNav() {
 
   // Close when clicking outside
   document.addEventListener('click', (e) => {
-    if (!navMenu.contains(e.target) && !toggleBtn.contains(e.target) && navMenu.classList.contains('open')) {
-      navMenu.classList.remove('open');
+    if (!navMenu.contains(e.target) && !toggleBtn.contains(e.target) && navMenu.classList.contains('navbar__menu--open')) {
+      navMenu.classList.remove('navbar__menu--open');
       toggleBtn.setAttribute('aria-expanded', 'false');
     }
   });
@@ -50,7 +50,7 @@ function initMobileNav() {
    ------------------------------------------------------------------------- */
 function initScrollNav() {
   const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
+  const navLinks = document.querySelectorAll('.navbar__link');
 
   if (!sections.length || !navLinks.length) return;
 
@@ -65,7 +65,7 @@ function initScrollNav() {
       if (entry.isIntersecting) {
         const id = entry.target.getAttribute('id');
         navLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          link.classList.toggle('navbar__link--active', link.getAttribute('href') === `#${id}`);
         });
       }
     });
@@ -78,25 +78,25 @@ function initScrollNav() {
    3. Interactive Pricing & Estimate Calculator
    ------------------------------------------------------------------------- */
 function initPricingCalculator() {
-  const calcContainer = document.querySelector('.calculator-wrapper');
+  const calcContainer = document.querySelector('.calculator__wrapper');
   if (!calcContainer) return;
 
   const inputs = {
-    vhsHours: document.getElementById('calc-vhs-hours'),
-    cassettes: document.getElementById('calc-cassettes'),
-    audioReels: document.getElementById('calc-audio-reels'),
-    reels3: document.getElementById('calc-reels-3'),
-    reels5: document.getElementById('calc-reels-5'),
-    reels7: document.getElementById('calc-reels-7'),
-    slidesNegatives: document.getElementById('calc-slides-negatives'),
-    printedPhotos: document.getElementById('calc-printed-photos'),
-    photoAlbums: document.getElementById('calc-photo-albums'),
-    tapeRepair: document.getElementById('calc-tape-repair'),
-    extraCopies: document.getElementById('calc-extra-copies')
+    vhsHours: document.getElementById('calculator__input--vhs-hours'),
+    cassettes: document.getElementById('calculator__input--cassettes'),
+    audioReels: document.getElementById('calculator__input--audio-reels'),
+    reels3: document.getElementById('calculator__input--reels-3'),
+    reels5: document.getElementById('calculator__input--reels-5'),
+    reels7: document.getElementById('calculator__input--reels-7'),
+    slidesNegatives: document.getElementById('calculator__input--slides-negatives'),
+    printedPhotos: document.getElementById('calculator__input--printed-photos'),
+    photoAlbums: document.getElementById('calculator__input--photo-albums'),
+    tapeRepair: document.getElementById('calculator__input--tape-repair'),
+    extraCopies: document.getElementById('calculator__input--extra-copies')
   };
 
   // Stepper buttons (+ / -)
-  document.querySelectorAll('.calc-btn').forEach(btn => {
+  document.querySelectorAll('.calculator__btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-target');
       const action = btn.getAttribute('data-action');
@@ -158,36 +158,36 @@ function initPricingCalculator() {
     const copiesCost = extraCopies * 10;
 
     // Subtotal updates on page
-    setSubtotal('subtotal-vhs', vhsCost);
-    setSubtotal('subtotal-cassettes', cassetteCost);
-    setSubtotal('subtotal-audio-reels', audioReelsCost);
-    setSubtotal('subtotal-reels-3', reels3Cost);
-    setSubtotal('subtotal-reels-5', reels5Cost);
-    setSubtotal('subtotal-reels-7', reels7Cost);
-    setSubtotal('subtotal-slides', slidesCost);
-    setSubtotal('subtotal-photos', photosCost);
-    setSubtotal('subtotal-albums', albumsCost);
-    setSubtotal('subtotal-repair', repairCost);
-    setSubtotal('subtotal-copies', copiesCost);
+    setSubtotal('calculator__subtotal--vhs', vhsCost);
+    setSubtotal('calculator__subtotal--cassettes', cassetteCost);
+    setSubtotal('calculator__subtotal--audio-reels', audioReelsCost);
+    setSubtotal('calculator__subtotal--reels-3', reels3Cost);
+    setSubtotal('calculator__subtotal--reels-5', reels5Cost);
+    setSubtotal('calculator__subtotal--reels-7', reels7Cost);
+    setSubtotal('calculator__subtotal--slides', slidesCost);
+    setSubtotal('calculator__subtotal--photos', photosCost);
+    setSubtotal('calculator__subtotal--albums', albumsCost);
+    setSubtotal('calculator__subtotal--repair', repairCost);
+    setSubtotal('calculator__subtotal--copies', copiesCost);
 
     const rawTotal = vhsCost + cassetteCost + audioReelsCost + reels3Cost + reels5Cost + reels7Cost + slidesCost + photosCost + albumsCost + repairCost + copiesCost;
 
     // Check $20 minimum fee rule
     let effectiveTotal = rawTotal;
-    const minFeeNotice = document.getElementById('calc-min-fee-note');
+    const minFeeNotice = document.getElementById('calculator__min-fee-note');
     if (rawTotal > 0 && rawTotal < 20) {
       effectiveTotal = 20;
-      if (minFeeNotice) minFeeNotice.style.display = 'block';
+      if (minFeeNotice) minFeeNotice.classList.add('calculator__summary-note--visible');
     } else {
-      if (minFeeNotice) minFeeNotice.style.display = 'none';
+      if (minFeeNotice) minFeeNotice.classList.remove('calculator__summary-note--visible');
     }
 
-    const totalEl = document.getElementById('calc-total-amount');
+    const totalEl = document.getElementById('calculator__total-amount');
     if (totalEl) {
       totalEl.textContent = `$${effectiveTotal.toFixed(2)}`;
     }
 
-    const itemCountEl = document.getElementById('calc-item-count');
+    const itemCountEl = document.getElementById('calculator__item-count');
     const totalItems = (vhsHours > 0 ? 1 : 0) + cassettes + audioReels + reels3 + reels5 + reels7 + (slidesNegatives > 0 ? 1 : 0) + (printedPhotos > 0 ? 1 : 0) + photoAlbums + tapeRepair + extraCopies;
     if (itemCountEl) {
       itemCountEl.textContent = `${totalItems} categor${totalItems === 1 ? 'y' : 'ies'}`;
@@ -203,7 +203,7 @@ function initPricingCalculator() {
   calculateEstimate();
 
   // Send estimate to contact form button
-  const transferBtn = document.getElementById('apply-estimate-btn');
+  const transferBtn = document.getElementById('calculator__apply-btn');
   if (transferBtn) {
     transferBtn.addEventListener('click', () => {
       const summaryParts = [];
@@ -240,9 +240,9 @@ function initPricingCalculator() {
       const copies = parseInt(inputs.extraCopies?.value, 10) || 0;
       if (copies > 0) summaryParts.push(`• Additional Copies / Drives: ${copies}`);
 
-      const totalText = document.getElementById('calc-total-amount')?.textContent || '$0.00';
+      const totalText = document.getElementById('calculator__total-amount')?.textContent || '$0.00';
 
-      const notesField = document.getElementById('contact-notes');
+      const notesField = document.getElementById('contact-form__input--notes');
       if (notesField) {
         let msg = `Hi Stephen,\n\nI used your online calculator to prepare an estimate:\n\n`;
         if (summaryParts.length > 0) {
@@ -268,17 +268,17 @@ function initPricingCalculator() {
    4. Contact Form Handler & Copy to Clipboard
    ------------------------------------------------------------------------- */
 function initContactForm() {
-  const form = document.getElementById('quote-form');
-  const copyBtn = document.getElementById('copy-quote-btn');
+  const form = document.getElementById('contact-form');
+  const copyBtn = document.getElementById('contact-form__copy-btn');
 
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      const name = document.getElementById('contact-name')?.value.trim() || '';
-      const city = document.getElementById('contact-city')?.value.trim() || '';
-      const formats = document.getElementById('contact-formats')?.value.trim() || '';
-      const notes = document.getElementById('contact-notes')?.value.trim() || '';
+      const name = document.getElementById('contact-form__input--name')?.value.trim() || '';
+      const city = document.getElementById('contact-form__input--city')?.value.trim() || '';
+      const formats = document.getElementById('contact-form__input--formats')?.value.trim() || '';
+      const notes = document.getElementById('contact-form__input--notes')?.value.trim() || '';
 
       const subject = encodeURIComponent(`Service Enquiry from ${name || 'Customer'} - Back to the Past Video`);
       let bodyText = `Name: ${name}\nCity: ${city}\nMedia Formats: ${formats}\n\nNotes / Items:\n${notes}`;
@@ -292,10 +292,10 @@ function initContactForm() {
 
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
-      const name = document.getElementById('contact-name')?.value.trim() || '';
-      const city = document.getElementById('contact-city')?.value.trim() || '';
-      const formats = document.getElementById('contact-formats')?.value.trim() || '';
-      const notes = document.getElementById('contact-notes')?.value.trim() || '';
+      const name = document.getElementById('contact-form__input--name')?.value.trim() || '';
+      const city = document.getElementById('contact-form__input--city')?.value.trim() || '';
+      const formats = document.getElementById('contact-form__input--formats')?.value.trim() || '';
+      const notes = document.getElementById('contact-form__input--notes')?.value.trim() || '';
 
       const textToCopy = `To: Stephen@backtothepastvideo.com\nSubject: Service Enquiry - Back to the Past Video\n\nName: ${name}\nCity: ${city}\nMedia Formats: ${formats}\n\nDetails:\n${notes}`;
 
@@ -314,15 +314,15 @@ function initContactForm() {
    5. Lightbox Modal
    ------------------------------------------------------------------------- */
 function initLightbox() {
-  const modal = document.getElementById('lightbox-modal');
-  const imgEl = document.getElementById('lightbox-img');
-  const captionEl = document.getElementById('lightbox-caption');
-  const closeBtn = document.getElementById('lightbox-close');
+  const modal = document.getElementById('lightbox');
+  const imgEl = document.getElementById('lightbox__img');
+  const captionEl = document.getElementById('lightbox__caption');
+  const closeBtn = document.getElementById('lightbox__close');
 
   if (!modal || !imgEl) return;
 
   // Open modal on gallery or service image clicks
-  document.querySelectorAll('.gallery-card, .service-card-media, .hero-image-card').forEach(item => {
+  document.querySelectorAll('.gallery-card, .service-card__media, .hero__image-card').forEach(item => {
     item.addEventListener('click', () => {
       const img = item.querySelector('img');
       if (!img) return;
@@ -332,13 +332,13 @@ function initLightbox() {
       const caption = item.getAttribute('data-caption') || img.getAttribute('title') || img.alt || '';
       if (captionEl) captionEl.textContent = caption;
 
-      modal.classList.add('active');
+      modal.classList.add('lightbox--active');
       document.body.style.overflow = 'hidden';
     });
   });
 
   const closeModal = () => {
-    modal.classList.remove('active');
+    modal.classList.remove('lightbox--active');
     document.body.style.overflow = '';
   };
 
@@ -349,7 +349,7 @@ function initLightbox() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
+    if (e.key === 'Escape' && modal.classList.contains('lightbox--active')) {
       closeModal();
     }
   });
@@ -364,9 +364,9 @@ function initBackToTop() {
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 400) {
-      backToTopBtn.classList.add('show');
+      backToTopBtn.classList.add('back-to-top--visible');
     } else {
-      backToTopBtn.classList.remove('show');
+      backToTopBtn.classList.remove('back-to-top--visible');
     }
   });
 
@@ -382,17 +382,17 @@ function initBackToTop() {
    Utility: Toast Notification
    ------------------------------------------------------------------------- */
 function showToast(message) {
-  let toast = document.querySelector('.toast-notice');
+  let toast = document.querySelector('.toast');
   if (!toast) {
     toast = document.createElement('div');
-    toast.className = 'toast-notice';
+    toast.className = 'toast';
     document.body.appendChild(toast);
   }
 
   toast.textContent = message;
-  toast.classList.add('show');
+  toast.classList.add('toast--visible');
 
   setTimeout(() => {
-    toast.classList.remove('show');
+    toast.classList.remove('toast--visible');
   }, 3500);
 }
